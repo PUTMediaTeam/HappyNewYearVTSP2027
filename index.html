@@ -170,7 +170,7 @@ tease.style.cssText='text-align:center;margin:0 auto 12px;max-width:420px';title
 const label=n.textContent,url='https://putmediateam.github.io/HappyNewYearVTSP2027/';
 document.getElementById('env').addEventListener('click',()=>setTimeout(()=>n.hidden=false,2500),{once:true});
 n.onclick=async()=>{
-  if(navigator.share){try{await navigator.share({title:'มีจดหมายปีใหม่จากภูเก็ต',text:'💌 มีจดหมายส่งถึงท่าน จาก ศภ.บภ 1.',url})}catch(e){}return}
+  if(navigator.share){try{await navigator.share({title:'💌 มีจดหมายส่งถึงท่าน จาก ศภ.บภ 1.',text:'💌 มีจดหมายส่งถึงท่าน จาก ศภ.บภ 1.',url})}catch(e){}return}
   try{await navigator.clipboard.writeText(url);n.textContent='คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย 💙'}
   catch(e){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank')}
   setTimeout(()=>n.textContent=label,3000);
