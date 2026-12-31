@@ -100,8 +100,8 @@ document.getElementById('env').addEventListener('click', () => {
   mute.hidden = false;
 });
 mute.onclick = () => {
-  if (song.paused) { song.play(); mute.textContent = '🔊 ปิดเพลง'; }
-  else { song.pause(); mute.textContent = '🔇 เปิดเพลง'; }
+  if (song.paused) { song.play(); mute.textContent = '🔊'; }
+  else { song.pause(); mute.textContent = '🔇'; }
 };
 </script>
 <style>
