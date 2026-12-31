@@ -128,7 +128,7 @@ for(const src of ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQ
   img.style.cssText='flex:0 0 100%;width:100%;height:360px;object-fit:contain;scroll-snap-align:center';
   row.appendChild(img);
 }
-const hint=document.createElement('p');hint.textContent='แตะรูปเพื่อพลิกโปสการ์ด 💙';
+const hint=document.createElement('p');hint.textContent='👆 แตะเลย! มีรูปลับซ่อนอยู่ 💙';
 hint.style.cssText='text-align:center;font-size:.85rem;opacity:.7;margin:6px 0 12px';
 const imgs=[...row.children];let now=0,busy=false;
 const label=()=>imgs.forEach((m,i)=>m.style.display=i===now?'block':'none');
@@ -143,7 +143,10 @@ async function flip(x,y){
   await row.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0)'}],t).finished;
   busy=false;
 }
-row.onclick=e=>flip(e.clientX,e.clientY);
+const finger=document.createElement('style');
+finger.textContent='.tapme{position:relative;animation:wig 3s ease-in-out infinite}.tapme::after{content:"👆";position:absolute;right:14%;bottom:12%;font-size:2.6rem;filter:drop-shadow(0 2px 4px #000a);animation:tap 1s ease-in-out infinite;pointer-events:none}@keyframes tap{50%{transform:translateY(-12px) scale(1.15)}}@keyframes wig{0%,75%,100%{rotate:0deg}80%,90%{rotate:-2.5deg}85%,95%{rotate:2.5deg}}@media (prefers-reduced-motion:reduce){.tapme,.tapme::after{animation:none}}';
+document.head.appendChild(finger);row.classList.add('tapme');
+row.onclick=e=>{row.classList.remove('tapme');hint.textContent='แตะอีก ยังมีรูปต่อ 💙';flip(e.clientX,e.clientY)};
 row.onkeydown=e=>{if(e.key==='Enter'){const r=row.getBoundingClientRect();flip(r.left+r.width/2,r.top+r.height/2)}};
 team.replaceWith(row);row.after(hint);label();
 document.getElementById('env').addEventListener('click',()=>{
