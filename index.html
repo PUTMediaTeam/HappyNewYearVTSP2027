@@ -158,16 +158,20 @@ document.getElementById('env').addEventListener('click',()=>{
 @keyframes nudge{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){#nudge{animation:none}}
 </style>
-<button id="nudge" hidden>💌 ถึงตาคุณเขียนตอบ ↓</button>
+<button id="nudge" hidden>🧧 ส่งความเฮงต่อให้เพื่อน</button>
 <script>
 (()=>{
 const n=document.getElementById('nudge'),board=document.querySelector('iframe[src*="padlet.com"]'),title=board.previousElementSibling;
 const tease=document.createElement('p');tease.textContent='จดหมายของเราจบแล้ว แต่ยังขาดฉบับของคุณ ✍️ ฝากไว้สักประโยคนะ';
 tease.style.cssText='text-align:center;margin:0 auto 12px;max-width:420px';title.after(tease);
-let seen=false;
-new IntersectionObserver(a=>{seen=a[0].isIntersecting;if(seen)n.hidden=true;else if(window.opened2570)n.hidden=false},{threshold:.25}).observe(board);
-document.getElementById('env').addEventListener('click',()=>setTimeout(()=>{window.opened2570=true;n.hidden=seen},2500),{once:true});
-n.onclick=()=>title.scrollIntoView({behavior:'smooth'});
+const label=n.textContent,url='https://putmediateam.github.io/HappyNewYearVTSP2027/';
+document.getElementById('env').addEventListener('click',()=>setTimeout(()=>n.hidden=false,2500),{once:true});
+n.onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title:'มีจดหมายปีใหม่จากภูเก็ต',text:'💌 เปิดซองแล้วมาลุ้นเซียมซีปี 2570 กัน ได้ใบไหนบอกด้วยนะ',url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(url);n.textContent='คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย 💙'}
+  catch(e){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank')}
+  setTimeout(()=>n.textContent=label,3000);
+};
 })();
 </script>
 <style>
